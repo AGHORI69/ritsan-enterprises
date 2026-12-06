@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 
-# Add Sitemap when the production domain is known:
-# Sitemap: https://your-domain.example/sitemap.xml
+# Core pages
+# /index.html  /services.html  /projects.html  /pricing.html  /about.html  /contact.html
+# /process.html  /faq.html  /careers.html  /privacy.html  /terms.html
+# /android-app-development.html  /web-development.html  /windows-software.html
+# /smart-billing.html  /ritsan-auto-reply.html  /ritsan-daily-reporting.html  /ritsan-site-master.html
