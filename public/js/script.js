@@ -1,70 +1,140 @@
 document.addEventListener("DOMContentLoaded", function () {
+  const navToggle = document.querySelector(".nav-toggle");
+  const navLinks = document.querySelector(".nav-links");
 
-  console.log("Script Loaded"); // DEBUG CHECK
-
-  const form = document.getElementById("contactForm");
-
-  if (!form) {
-    console.log("Form not found");
-    return;
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", function () {
+      const open = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
   }
 
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault();
+  function showStatus(form, message, ok) {
+    let status = form.querySelector(".form-status");
+    if (!status) {
+      status = document.createElement("p");
+      status.className = "form-status";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      form.appendChild(status);
+    }
+    status.textContent = message;
+    status.classList.toggle("error", !ok);
+    status.classList.toggle("success", Boolean(ok));
+  }
 
-    console.log("Form Submitted"); // DEBUG CHECK
-
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const message = document.getElementById("message").value;
+  async function submitForm(form, endpoint, payload, successMessage) {
+    const button = form.querySelector('button[type="submit"]');
+    if (button) button.disabled = true;
 
     try {
-      const response = await fetch("/send-email", {
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify(payload),
       });
 
-      const data = await response.json();
-      alert(data.message);
+      let data = {};
+      try {
+        data = await response.json();
+      } catch {
+        data = { message: response.ok ? successMessage : "Unexpected server response" };
+      }
 
+      const message = data.message || successMessage;
+      showStatus(form, message, response.ok);
+
+      if (response.ok) {
+        form.reset();
+      }
     } catch (error) {
       console.error("Fetch Error:", error);
-      alert("Email failed to send");
+      showStatus(form, "Network error — please try again.", false);
+    } finally {
+      if (button) button.disabled = false;
     }
-  });
+  }
 
-});
-// PREBOOK FORM
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      submitForm(
+        contactForm,
+        "/send-email",
+        {
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value,
+          message: document.getElementById("message").value,
+        },
+        "Email sent successfully"
+      );
+    });
+  }
 
-document.getElementById("prebookForm")?.addEventListener("submit", async function(e){
+  const businessFormConfigs = [
+    {
+      id: "prebookForm",
+      topic: "Smart Billing Pre-Booking",
+      success: "Pre-booking successful! We will contact you soon.",
+      fields: {
+        business: "business",
+        owner: "owner",
+        email: "email",
+        phone: "phone",
+        requirements: "requirements",
+      },
+    },
+    {
+      id: "trialFormAuto",
+      topic: "Auto Reply Trial Request",
+      success: "Trial request sent! We will contact you soon.",
+      fields: {
+        business: "businessAuto",
+        owner: "ownerAuto",
+        email: "emailAuto",
+        phone: "phoneAuto",
+        requirements: "requirementsAuto",
+      },
+    },
+    {
+      id: "demoFormDaily",
+      topic: "Daily Reporting Demo Request",
+      success: "Demo request sent! We will contact you soon.",
+      fields: {
+        business: "businessDaily",
+        owner: "ownerDaily",
+        email: "emailDaily",
+        phone: "phoneDaily",
+        requirements: "requirementsDaily",
+      },
+    },
+    {
+      id: "contactFormSite",
+      topic: "Site Master Contact Request",
+      success: "Message sent! We will contact you soon.",
+      fields: {
+        business: "businessSite",
+        owner: "ownerSite",
+        email: "emailSite",
+        phone: "phoneSite",
+        requirements: "requirementsSite",
+      },
+    },
+  ];
 
-e.preventDefault();
+  for (const config of businessFormConfigs) {
+    const form = document.getElementById(config.id);
+    if (!form) continue;
 
-const business = document.getElementById("business").value;
-const owner = document.getElementById("owner").value;
-const email = document.getElementById("email").value;
-const phone = document.getElementById("phone").value;
-const requirements = document.getElementById("requirements").value;
-
-try{
-
-const response = await fetch("/prebook",{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify({business,owner,email,phone,requirements})
-});
-
-const data = await response.json();
-
-alert(data.message);
-
-}catch(err){
-
-alert("Pre-booking failed");
-
-}
-
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const payload = { topic: config.topic };
+      for (const [key, fieldId] of Object.entries(config.fields)) {
+        const el = document.getElementById(fieldId);
+        payload[key] = el ? el.value : "";
+      }
+      submitForm(form, "/prebook", payload, config.success);
+    });
+  }
 });

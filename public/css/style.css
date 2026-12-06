@@ -163,10 +163,69 @@ footer{
     z-index:1000;
 }
 
-/* MOBILE */
+/* FORM STATUS */
+.form-status{
+    margin-top:12px;
+    font-weight:500;
+}
+
+.form-status.success{
+    color:#4ade80;
+}
+
+.form-status.error{
+    color:#f87171;
+}
+
+button.btn:disabled{
+    opacity:0.6;
+    cursor:not-allowed;
+    transform:none;
+}
+
+/* MOBILE NAV */
+.nav-toggle{
+    display:none;
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.3);
+    border-radius:8px;
+    color:white;
+    font-size:22px;
+    line-height:1;
+    padding:8px 12px;
+    cursor:pointer;
+}
+
 @media(max-width:768px){
     .hero h1{
         font-size:34px;
+    }
+
+    .navbar{
+        flex-wrap:wrap;
+        padding:12px 4%;
+    }
+
+    .nav-toggle{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        width:100%;
+        margin-top:10px;
+        gap:4px;
+    }
+
+    .nav-links.open{
+        display:flex;
+    }
+
+    .nav-links a{
+        margin-left:0;
+        padding:10px 4px;
+        border-top:1px solid rgba(255,255,255,0.08);
     }
 }
 

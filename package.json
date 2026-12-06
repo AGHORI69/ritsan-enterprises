@@ -4,14 +4,26 @@
   "description": "Ritsan Enterprises Official Website",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "lint": "node --check server.js && node --check public/js/script.js && eslint ."
+  },
+  "engines": {
+    "node": ">=18"
   },
   "dependencies": {
     "@sendgrid/mail": "^8.1.6",
-    "cors": "^2.8.6",
     "dotenv": "^16.6.1",
     "express": "^4.22.1",
-    "nodemailer": "^6.10.1"
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.30.0"
+  },
+  "overrides": {
+    "qs": "^6.16.1"
   },
   "keywords": [],
   "author": "",
