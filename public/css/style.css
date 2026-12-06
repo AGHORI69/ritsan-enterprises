@@ -601,3 +601,279 @@ button.btn:disabled{
     left:8px;
     top:8px;
 }
+
+/* PAGE HERO (inner pages) */
+.page-hero{
+    padding:140px 8% 50px;
+    background:
+    linear-gradient(120deg,rgba(15,23,42,0.95),rgba(124,58,237,0.25)),
+    url('../images/hero-new.jpg') center/cover no-repeat;
+    border-bottom:1px solid var(--border);
+}
+
+.page-hero h1{
+    font-size:clamp(1.8rem,4vw,2.8rem);
+    margin-bottom:12px;
+}
+
+.page-hero p{
+    color:var(--muted);
+    max-width:640px;
+    font-size:1.08rem;
+}
+
+.breadcrumb{
+    font-size:0.85rem;
+    color:var(--muted);
+    margin-bottom:16px;
+}
+
+.breadcrumb a{
+    color:var(--cyan);
+    text-decoration:none;
+}
+
+.breadcrumb a:hover{
+    text-decoration:underline;
+}
+
+/* PROSE (legal / long-form) */
+.prose{
+    max-width:800px;
+    margin:0 auto;
+    color:var(--muted);
+}
+
+.prose h2{
+    color:white;
+    font-size:1.35rem;
+    margin:36px 0 12px;
+}
+
+.prose h3{
+    color:white;
+    font-size:1.1rem;
+    margin:24px 0 8px;
+}
+
+.prose p, .prose li{
+    margin-bottom:12px;
+    line-height:1.7;
+}
+
+.prose ul, .prose ol{
+    padding-left:1.3rem;
+    margin-bottom:16px;
+}
+
+.prose a{
+    color:var(--cyan);
+}
+
+.prose .updated{
+    font-size:0.9rem;
+    color:#94a3b8;
+    margin-bottom:28px;
+}
+
+/* FAQ */
+.faq-list{
+    max-width:800px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.faq-item{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:0;
+    overflow:hidden;
+}
+
+.faq-item summary{
+    cursor:pointer;
+    list-style:none;
+    padding:18px 22px;
+    font-weight:600;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+}
+
+.faq-item summary::-webkit-details-marker{
+    display:none;
+}
+
+.faq-item summary::after{
+    content:"+";
+    color:var(--cyan);
+    font-size:1.4rem;
+    font-weight:400;
+    flex-shrink:0;
+}
+
+.faq-item[open] summary::after{
+    content:"−";
+}
+
+.faq-item .faq-body{
+    padding:0 22px 18px;
+    color:var(--muted);
+    line-height:1.65;
+}
+
+/* PROCESS TIMELINE */
+.timeline{
+    max-width:800px;
+    margin:0 auto;
+    position:relative;
+    padding-left:36px;
+}
+
+.timeline::before{
+    content:"";
+    position:absolute;
+    left:12px;
+    top:8px;
+    bottom:8px;
+    width:2px;
+    background:linear-gradient(180deg,var(--violet),var(--cyan));
+}
+
+.timeline-step{
+    position:relative;
+    margin-bottom:36px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:24px;
+}
+
+.timeline-step::before{
+    content:"";
+    position:absolute;
+    left:-30px;
+    top:28px;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:var(--gradient);
+    box-shadow:0 0 0 4px rgba(124,58,237,0.25);
+}
+
+.timeline-step .step-num{
+    font-size:0.75rem;
+    font-weight:700;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    margin-bottom:6px;
+}
+
+.timeline-step h3{
+    margin-bottom:8px;
+}
+
+.timeline-step p{
+    color:var(--muted);
+    font-size:0.98rem;
+}
+
+/* CAREERS / JOBS */
+.job-list{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    max-width:800px;
+    margin:0 auto;
+}
+
+.job-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:24px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:16px;
+    align-items:center;
+    transition:0.25s;
+}
+
+.job-card:hover{
+    border-color:rgba(0,245,255,0.35);
+}
+
+.job-card h3{
+    margin-bottom:6px;
+}
+
+.job-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:10px;
+}
+
+.tag{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:999px;
+    font-size:0.75rem;
+    background:rgba(0,245,255,0.1);
+    color:var(--cyan);
+    border:1px solid rgba(0,245,255,0.25);
+}
+
+/* SERVICE DETAIL FEATURE LIST */
+.feature-list{
+    list-style:none;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:12px;
+    margin-top:16px;
+}
+
+.feature-list li{
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px 16px;
+    color:var(--muted);
+    font-size:0.95rem;
+}
+
+.feature-list li::before{
+    content:"✓ ";
+    color:var(--cyan);
+    font-weight:700;
+}
+
+/* CTA BAND */
+.cta-band{
+    text-align:center;
+    padding:60px 20px;
+    background:linear-gradient(120deg,rgba(124,58,237,0.2),rgba(0,245,255,0.12));
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+}
+
+.cta-band h2{
+    margin-bottom:12px;
+    font-size:clamp(1.4rem,3vw,2rem);
+}
+
+.cta-band p{
+    color:var(--muted);
+    margin-bottom:24px;
+}
+
+.cta-band .hero-actions{
+    justify-content:center;
+}
