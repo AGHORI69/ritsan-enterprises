@@ -72,6 +72,28 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  const internationalForm = document.getElementById("internationalForm");
+  if (internationalForm) {
+    internationalForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const country = document.getElementById("intlCountry");
+      const message = document.getElementById("intlMessage");
+      const baseMessage = message ? message.value : "";
+      submitForm(
+        internationalForm,
+        "/send-email",
+        {
+          name: document.getElementById("intlName").value,
+          email: document.getElementById("intlEmail").value,
+          country: country ? country.value : "",
+          topic: "International Enquiry",
+          message: baseMessage,
+        },
+        "Enquiry sent! We will contact you within one business day."
+      );
+    });
+  }
+
   const businessFormConfigs = [
     {
       id: "prebookForm",

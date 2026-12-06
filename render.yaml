@@ -1,0 +1,22 @@
+# Render Blueprint — Ritsan Enterprises
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: ritsan-enterprises
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Set these in the Render dashboard (or sync from repo env):
+      # - key: SENDGRID_API_KEY
+      #   sync: false
+      # - key: TO_EMAIL
+      #   sync: false
+      # - key: FROM_EMAIL
+      #   sync: false
+      - key: PORT
+        value: "10000"

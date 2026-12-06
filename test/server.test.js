@@ -154,6 +154,24 @@ test("POST /prebook with topic uses custom subject and escapes HTML", async () =
   assert.ok(msg.html.includes("&lt;b&gt;bold&lt;/b&gt;"));
 });
 
+test("POST /send-email supports international enquiry with country and topic", async () => {
+  sent.length = 0;
+  const res = await post("/send-email", {
+    name: "Ahmed",
+    email: "ahmed@example.ae",
+    country: "United Arab Emirates",
+    topic: "International Enquiry",
+    message: "Need a billing app for retail.",
+  });
+  assert.equal(res.status, 200);
+  assert.equal(sent.length, 1);
+  const msg = sent[0];
+  assert.match(msg.subject, /International Enquiry/);
+  assert.match(msg.subject, /Ahmed/);
+  assert.ok(msg.html.includes("United Arab Emirates"));
+  assert.ok(msg.html.includes("billing app for retail"));
+});
+
 test("POST /send-email rejects oversized payloads", async () => {
   const res = await post("/send-email", {
     name: "Test",

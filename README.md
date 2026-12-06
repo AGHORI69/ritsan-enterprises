@@ -65,6 +65,33 @@ Business lead forms (pre-book, trial, demo, contact).
 
 Both endpoints: JSON only, rate-limited, fields validated and HTML-escaped before email delivery.
 
+## Deploy on Render
+
+This repo includes [`render.yaml`](render.yaml) for Render Blueprint.
+
+1. Push this branch to GitHub.
+2. In [Render](https://dashboard.render.com) → **New** → **Blueprint** → connect `AGHORI69/ritsan-enterprises`.
+3. Render reads `render.yaml` (`npm ci` / `npm start`, health check `/`).
+4. Set environment variables in the Render service:
+   - `SENDGRID_API_KEY` (required — server exits without it)
+   - `TO_EMAIL`, `FROM_EMAIL` (optional; defaults in code)
+   - `RATE_LIMIT_MAX` (optional)
+5. Deploy, then open the service URL and verify:
+   - Homepage loads
+   - Contact form submits (check inbox)
+   - International enquiry form submits
+
+### Manual Render (without Blueprint)
+
+Create a Web Service from the repo:
+
+| Setting | Value |
+| --- | --- |
+| Runtime | Node |
+| Build command | `npm ci` |
+| Start command | `npm start` |
+| Health check | `/` |
+
 ## Deploy notes
 
 - Requires Node 18+.

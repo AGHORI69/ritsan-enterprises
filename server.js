@@ -89,13 +89,15 @@ function buildEmail({ subject, lines }) {
     `;
 }
 
-// Contact form
+// Contact form (also used by international enquiry — optional country/topic)
 app.post("/send-email", emailLimiter, async (req, res) => {
-  const { name, email, message } = req.body || {};
+  const { name, email, message, country, topic } = req.body || {};
 
   const validName = trimmedString(name, 100);
   const validEmail = trimmedString(email, 200);
   const validMessage = trimmedString(message, 5000);
+  const validCountry = optionalString(country, 80);
+  const validTopic = optionalString(topic, 120);
 
   if (!validName || !validEmail || !validMessage) {
     return res.status(400).json({ message: "All fields required" });
@@ -103,22 +105,36 @@ app.post("/send-email", emailLimiter, async (req, res) => {
   if (!isValidEmail(validEmail)) {
     return res.status(400).json({ message: "Please enter a valid email address" });
   }
+  if (validCountry === null || validTopic === null) {
+    return res.status(400).json({ message: "Invalid optional field" });
+  }
 
-  const subject = subjectSafe(`New Business Inquiry from ${validName}`);
+  const subject = subjectSafe(
+    validTopic
+      ? `New ${validTopic} from ${validName}`
+      : `New Business Inquiry from ${validName}`
+  );
+
+  const lines = [
+    ["Name", validName],
+    ["Email", validEmail],
+  ];
+  if (validCountry) {
+    lines.push(["Country", validCountry]);
+  }
+  lines.push([null, validMessage]);
 
   const msg = {
     to: TO_EMAIL,
     from: FROM_EMAIL,
     subject,
     html: buildEmail({
-      subject: "New Client Inquiry",
-      lines: [
-        ["Name", validName],
-        ["Email", validEmail],
-        [null, validMessage],
-      ],
+      subject: validTopic || "New Client Inquiry",
+      lines,
     }),
-    text: `Name: ${validName}\nEmail: ${validEmail}\n\n${validMessage}`,
+    text: lines
+      .map(([label, value]) => (label ? `${label}: ${value}` : value))
+      .join("\n"),
   };
 
   try {
